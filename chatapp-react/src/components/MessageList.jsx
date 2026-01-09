@@ -42,7 +42,8 @@ const MessageList = ({ roomId }) => {
     if (!roomId) return;
     try {
       const result = await getGoalNotes(roomId);
-      setGoalNotes(result.data || []);
+      const notes = Array.isArray(result.data) ? result.data : [];
+      setGoalNotes(notes.slice(0, 1));
     } catch (err) {
       console.error('Failed to load goal notes:', err);
     }

@@ -71,12 +71,12 @@ try {
             }
         }
 
-        $noteId = $goalModel->create($userId, $roomId, $noteText, $messageId);
+        $noteId = $goalModel->saveSingleForRoom($userId, $roomId, $noteText, $messageId);
         if (!$noteId) {
-            ApiResponse::error('Failed to create goal note', 500);
+            ApiResponse::error('Failed to save goal note', 500);
         }
 
-        ApiResponse::success(['id' => $noteId], 'Goal note created', 201);
+        ApiResponse::success(['id' => $noteId], 'Goal note saved', 200);
     } else {
         ApiResponse::error('Method not allowed', 405);
     }
